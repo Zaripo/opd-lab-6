@@ -10,6 +10,7 @@ process_mode = 3
 script = ExtResource("2")
 
 [node name="Level" parent="." unique_id=1137818157 instance=ExtResource("3")]
+modulate = Color(0.74837965, 0.74837965, 0.74837965, 1)
 
 [node name="Player" parent="Level" unique_id=717387679 instance=ExtResource("4")]
 z_index = 3
