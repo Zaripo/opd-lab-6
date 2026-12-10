@@ -6,7 +6,8 @@ enum State {
 	DEAD,
 }
 
-const WALK_SPEED = 22.0
+## Walking speed, editable per enemy in the Inspector.
+@export var walk_speed: float = 22.0
 
 var _state := State.WALKING
 
@@ -20,12 +21,12 @@ var _state := State.WALKING
 
 func _physics_process(delta: float) -> void:
 	if _state == State.WALKING and velocity.is_zero_approx():
-		velocity.x = WALK_SPEED
+		velocity.x = walk_speed
 	velocity.y += gravity * delta
 	if not floor_detector_left.is_colliding():
-		velocity.x = WALK_SPEED
+		velocity.x = walk_speed
 	elif not floor_detector_right.is_colliding():
-		velocity.x = -WALK_SPEED
+		velocity.x = -walk_speed
 
 	if is_on_wall():
 		velocity.x = -velocity.x

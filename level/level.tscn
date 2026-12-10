@@ -63,6 +63,28 @@ _data = {
 &"move": SubResource("2")
 }
 
+[sub_resource type="Animation" id="Animation_skyplat"]
+resource_name = "move"
+length = 6.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3, 6),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [Vector2(150, -40), Vector2(560, -40), Vector2(150, -40)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_skyplat"]
+_data = {
+&"move": SubResource("Animation_skyplat")
+}
+
 [node name="Level" type="Node2D" unique_id=312260147]
 process_mode = 1
 
@@ -1220,7 +1242,7 @@ position = Vector2(30, 0)
 position = Vector2(60, 0)
 
 [node name="CoinsHorizontal3" type="Node2D" parent="Coins" unique_id=163293025]
-position = Vector2(154, 43)
+position = Vector2(160, 30)
 
 [node name="Coin" parent="Coins/CoinsHorizontal3" unique_id=835654187 instance=ExtResource("4")]
 
@@ -1264,7 +1286,7 @@ position = Vector2(30, -10)
 position = Vector2(60, 0)
 
 [node name="CoinsArc4" type="Node2D" parent="Coins" unique_id=1412036031]
-position = Vector2(122, 406)
+position = Vector2(-120, 250)
 
 [node name="Coin" parent="Coins/CoinsArc4" unique_id=53559994 instance=ExtResource("4")]
 
@@ -1285,6 +1307,28 @@ position = Vector2(30, -10)
 [node name="Coin3" parent="Coins/CoinsArc3" unique_id=546810613 instance=ExtResource("4")]
 position = Vector2(60, 0)
 
+[node name="CoinsSky" type="Node2D" parent="Coins" unique_id=1820417740]
+position = Vector2(320, -100)
+
+[node name="Coin" parent="Coins/CoinsSky" unique_id=1820417741 instance=ExtResource("4")]
+
+[node name="Coin2" parent="Coins/CoinsSky" unique_id=1820417742 instance=ExtResource("4")]
+position = Vector2(30, -10)
+
+[node name="Coin3" parent="Coins/CoinsSky" unique_id=1820417743 instance=ExtResource("4")]
+position = Vector2(60, 0)
+
+[node name="CoinsSky2" type="Node2D" parent="Coins" unique_id=1820417744]
+position = Vector2(470, -100)
+
+[node name="Coin" parent="Coins/CoinsSky2" unique_id=1820417745 instance=ExtResource("4")]
+
+[node name="Coin2" parent="Coins/CoinsSky2" unique_id=1820417746 instance=ExtResource("4")]
+position = Vector2(30, -10)
+
+[node name="Coin3" parent="Coins/CoinsSky2" unique_id=1820417747 instance=ExtResource("4")]
+position = Vector2(60, 0)
+
 [node name="Platforms" type="Node" parent="." unique_id=561757885]
 
 [node name="Platform" parent="Platforms" unique_id=587856753 instance=ExtResource("3")]
@@ -1295,6 +1339,7 @@ position = Vector2(707, 400)
 callback_mode_process = 0
 libraries/ = SubResource("AnimationLibrary_knmjc")
 autoplay = &"move"
+speed_scale = 1.5
 
 [node name="Platform2" parent="Platforms" unique_id=944820660 instance=ExtResource("3")]
 position = Vector2(-28, 645)
@@ -1303,11 +1348,12 @@ position = Vector2(-28, 645)
 callback_mode_process = 0
 libraries/ = SubResource("AnimationLibrary_frb4n")
 autoplay = &"move"
+speed_scale = 1.3
 
 [node name="PlatformStatic" type="StaticBody2D" parent="Platforms" unique_id=2045322115]
 z_index = -1
 position = Vector2(611, 135)
-rotation = 0.355618
+rotation = 0.45
 collision_layer = 16
 collision_mask = 0
 
@@ -1323,19 +1369,55 @@ texture = ExtResource("6")
 position = Vector2(-3.20203, -8.41145)
 polygon = PackedVector2Array(-170.838, 7.9798, -90.8381, -15.201, 95.0401, -20.233, 83.4959, 3.25599, -51.1185, 8.44958, -176.787, 34.856)
 
+[node name="PlatformSky" parent="Platforms" unique_id=1820417733 instance=ExtResource("3")]
+position = Vector2(150, -40)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Platforms/PlatformSky" unique_id=1820417734]
+callback_mode_process = 0
+libraries/ = SubResource("AnimationLibrary_skyplat")
+autoplay = &"move"
+
 [node name="Enemies" type="Node" parent="." unique_id=1948211311]
 
 [node name="Enemy2" parent="Enemies" unique_id=1695983456 instance=ExtResource("2")]
 z_index = 2
 position = Vector2(544, 355)
+walk_speed = 40.0
 
 [node name="Enemy3" parent="Enemies" unique_id=1029635112 instance=ExtResource("2")]
 z_index = 2
 position = Vector2(492, 610)
+walk_speed = 35.0
 
 [node name="Enemy4" parent="Enemies" unique_id=2135398607 instance=ExtResource("2")]
 z_index = 2
 position = Vector2(395, 53)
+
+[node name="Enemy5" parent="Enemies" unique_id=1820417750 instance=ExtResource("2")]
+z_index = 2
+position = Vector2(250, 610)
+walk_speed = 45.0
+
+[node name="Enemy6" parent="Enemies" unique_id=1820417751 instance=ExtResource("2")]
+z_index = 2
+position = Vector2(760, 610)
+walk_speed = 55.0
+
+[node name="Enemy7" parent="Enemies" unique_id=1820417752 instance=ExtResource("2")]
+z_index = 2
+position = Vector2(160, 290)
+walk_speed = 30.0
+
+[node name="Enemy8" parent="Enemies" unique_id=1820417753 instance=ExtResource("2")]
+z_index = 2
+position = Vector2(480, 160)
+walk_speed = 50.0
+
+[node name="EnemyBig" parent="Enemies" unique_id=1820417754 instance=ExtResource("2")]
+z_index = 2
+position = Vector2(640, 600)
+scale = Vector2(1.4, 1.4)
+walk_speed = 15.0
 
 [node name="ParallaxBackground" parent="." unique_id=1950798943 instance=ExtResource("7")]
 
@@ -1399,6 +1481,12 @@ texture = ExtResource("15")
 z_index = 1
 material = ExtResource("18")
 position = Vector2(129, 588)
+texture = ExtResource("15")
+
+[node name="T11" type="Sprite2D" parent="Trees" unique_id=1820417760]
+z_index = 1
+material = ExtResource("18")
+position = Vector2(420, 11)
 texture = ExtResource("15")
 
 [node name="Bushes" type="Node" parent="." unique_id=195666089]
@@ -1719,4 +1807,15 @@ texture = ExtResource("17")
 z_index = -2
 position = Vector2(72, 639)
 scale = Vector2(0.5, 0.5)
+texture = ExtResource("17")
+
+[node name="R14" type="Sprite2D" parent="Rocks" unique_id=1820417770]
+z_index = -2
+position = Vector2(700, 624)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("17")
+
+[node name="R15" type="Sprite2D" parent="Rocks" unique_id=1820417771]
+z_index = -2
+position = Vector2(220, 300)
 texture = ExtResource("17")
