@@ -2,7 +2,7 @@
 
 [ext_resource type="TileSet" uid="uid://bc2x0sp26cvxb" path="res://level/tileset.tres" id="1"]
 [ext_resource type="PackedScene" uid="uid://bc4a8j7okb15h" path="res://enemy/enemy.tscn" id="2"]
-[ext_resource type="PackedScene" uid="uid://cp1iwt1wdglve" path="res://level/platforms/platform.tscn" id="3"]f
+[ext_resource type="PackedScene" uid="uid://cp1iwt1wdglve" path="res://level/platforms/platform.tscn" id="3"]
 [ext_resource type="PackedScene" uid="uid://dfg1bqmq1k47c" path="res://level/coin.tscn" id="4"]
 [ext_resource type="Texture2D" uid="uid://c684ydh6l18bp" path="res://level/platforms/moving_platform.webp" id="6"]
 [ext_resource type="PackedScene" uid="uid://bbl6yrj1g5jgi" path="res://level/background/parallax_background.tscn" id="7"]
@@ -1532,21 +1532,13 @@ autoplay = &"move"
 
 [node name="Enemy2" parent="Enemies" unique_id=1695983456 instance=ExtResource("2")]
 z_index = 2
-<<<<<<< HEAD
-position = Vector2(544, 355)
+position = Vector2(553, 332)
 walk_speed = 40.0
 
 [node name="Enemy3" parent="Enemies" unique_id=1029635112 instance=ExtResource("2")]
 z_index = 2
-position = Vector2(492, 610)
-walk_speed = 35.0
-=======
-position = Vector2(553, 332)
-
-[node name="Enemy3" parent="Enemies" unique_id=1029635112 instance=ExtResource("2")]
-z_index = 2
 position = Vector2(452, 585)
->>>>>>> senior-branch
+walk_speed = 35.0
 
 [node name="Enemy4" parent="Enemies" unique_id=2135398607 instance=ExtResource("2")]
 z_index = 2
