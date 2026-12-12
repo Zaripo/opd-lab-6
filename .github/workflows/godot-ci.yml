@@ -4,7 +4,7 @@ name: godot-ci
 # Триггер: запуск при каждом push в main
 on:
   push:
-    branches: [ main ]
+    branches: [ "ci/**" ]   # отладочная ветка, в main не попадает
 
 # Если идёт сборка и пришёл новый push, старую отменяем
 concurrency:
@@ -13,7 +13,7 @@ concurrency:
 
 # Переменные окружения для всего файла
 env:
-  GODOT_VERSION: "4.8"   # версия Godot, одинаковая у всей команды
+  GODOT_VERSION: "4.7.2"   # версия Godot, одинаковая у всей команды
 
 jobs:
   export-game:
@@ -21,7 +21,12 @@ jobs:
     runs-on: ubuntu-latest      # чистая виртуальная машина Ubuntu
     permissions:
       contents: write           # право создавать релизы
+    env:
+      HAS_PAT: ${{ secrets.GH_TOKEN != '' }}
     steps:
+      - name: GH_TOKEN secret is set
+        if: env.HAS_PAT == 'true'
+        run: echo "PAT найден"
       # 1. Забираем код репозитория на раннер
       - name: Checkout source code
         uses: actions/checkout@v5
@@ -39,11 +44,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
 
-      # 3. Публикуем сборку в GitHub Releases
-      - name: Create release
-        uses: ncipollo/release-action@v1.18.0
-        with:
-          token: ${{ secrets.GH_TOKEN }}
-          generateReleaseNotes: true
-          tag: build-${{ github.run_number }}   # уникальный тег для каждой сборки
-          artifacts: ${{ steps.export.outputs.archive_directory }}/*
+      # Отладка: смотрим, что собралось, релиз не публикуем
+      - name: List build output
+        run: ls -laR "${{ steps.export.outputs.archive_directory }}" && test -n "$(ls -A "${{ steps.export.outputs.archive_directory }}")"
