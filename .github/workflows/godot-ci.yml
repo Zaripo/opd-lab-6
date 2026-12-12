@@ -1,0 +1,49 @@
+# Название конвейера в разделе Actions
+name: godot-ci
+
+# Триггер: запуск при каждом push в main
+on:
+  push:
+    branches: [ main ]
+
+# Если идёт сборка и пришёл новый push, старую отменяем
+concurrency:
+  group: godot-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Переменные окружения для всего файла
+env:
+  GODOT_VERSION: "4.8"   # версия Godot, одинаковая у всей команды
+
+jobs:
+  export-game:
+    name: Export game
+    runs-on: ubuntu-latest      # чистая виртуальная машина Ubuntu
+    permissions:
+      contents: write           # право создавать релизы
+    steps:
+      # 1. Забираем код репозитория на раннер
+      - name: Checkout source code
+        uses: actions/checkout@v5
+
+      # 2. Скачиваем Godot и шаблоны, экспортируем по export_presets.cfg
+      - name: Godot Export
+        id: export
+        uses: firebelley/godot-export@v8.0.0
+        with:
+          godot_executable_download_url: https://github.com/godotengine/godot/releases/download/${{ env.GODOT_VERSION }}-stable/Godot_v${{ env.GODOT_VERSION }}-stable_linux.x86_64.zip
+          godot_export_templates_download_url: https://github.com/godotengine/godot/releases/download/${{ env.GODOT_VERSION }}-stable/Godot_v${{ env.GODOT_VERSION }}-stable_export_templates.tpz
+          relative_project_path: ./
+          archive_output: true      # упаковать сборку в zip, иначе релиз будет пустым
+          cache: true               # кэшировать Godot и шаблоны
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
+
+      # 3. Публикуем сборку в GitHub Releases
+      - name: Create release
+        uses: ncipollo/release-action@v1.18.0
+        with:
+          token: ${{ secrets.GH_TOKEN }}
+          generateReleaseNotes: true
+          tag: build-${{ github.run_number }}   # уникальный тег для каждой сборки
+          artifacts: ${{ steps.export.outputs.archive_directory }}/*
